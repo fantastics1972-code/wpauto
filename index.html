@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy MCP AI - 100% 워드프레스 자동화로 구축하는 패시브 인컴</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Interactive ROI Calculator -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #0B0F19;
+            color: #F3F4F6;
+        }
+        .glow-effect {
+            box-shadow: 0 0 40px -5px rgba(99, 102, 241, 0.3);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .gradient-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(#0b0f19, #0b0f19), linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            card: '#161F30',
+                            accent: '#6366F1',
+                            success: '#10B981',
+                            warning: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-brand-dark/80 backdrop-blur-md border-b border-gray-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <div class="flex items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="p-2 bg-gradient-to-tr from-indigo-600 to-emerald-500 rounded-xl">
+                        <i class="fa-solid fa-robot text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-black bg-gradient-to-r from-indigo-400 to-emerald-400 bg-clip-text text-transparent tracking-tight">Easy MCP AI</span>
+                </div>
+                <div class="hidden md:block ml-10">
+                    <div class="flex items-baseline space-x-6 text-sm font-medium text-gray-300">
+                        <a href="#features" class="hover:text-emerald-400 transition-colors">주요 기능</a>
+                        <a href="#calculator" class="hover:text-emerald-400 transition-colors">수익 계산기</a>
+                        <a href="#niche-finder" class="hover:text-emerald-400 transition-colors">주제 추천 마법사</a>
+                        <a href="#affiliates" class="hover:text-emerald-400 transition-colors">추천 인프라</a>
+                        <a href="#curriculum" class="hover:text-emerald-400 transition-colors">마스터 클래스</a>
+                        <a href="#faq" class="hover:text-emerald-400 transition-colors">자주 묻는 질문</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hidden sm:block">
+                <a href="#cta-section" class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 transform hover:-translate-y-0.5 transition-all shadow-lg shadow-indigo-500/20">
+                    자동화 무료 체험하기 <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="p-2 text-gray-400 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-b border-gray-800 px-4 pt-2 pb-4 space-y-1">
+        <a href="#features" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">주요 기능</a>
+        <a href="#calculator" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">수익 계산기</a>
+        <a href="#niche-finder" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">주제 추천 마법사</a>
+        <a href="#affiliates" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">추천 인프라</a>
+        <a href="#curriculum" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">마스터 클래스</a>
+        <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-800 hover:text-white">자주 묻는 질문</a>
+        <a href="#cta-section" class="block w-full text-center px-4 py-3 rounded-lg text-base font-bold bg-gradient-to-r from-indigo-600 to-emerald-600 text-white mt-4">자동화 무료 체험하기</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <!-- Background Grid Pattern with Radial Gradient -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-10 left-10 w-[400px] h-[400px] bg-emerald-500/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 mb-6">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    2026년형 워드프레스 초고속 패시브 인컴 빌더 출시
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6">
+                    글 한 줄 안 쓰고<br>
+                    <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">하루 24시간 자동 포스팅</span><br>
+                    수익형 블로그 구축
+                </h1>
+                <p class="text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                    단 하나의 플러그인으로 해결하십시오. <strong class="text-gray-200">Easy MCP AI</strong>는 SEO 리서치, 자동 번역, 정교한 마크다운 기사 작성, 고품질 이미지 생성부터 구글 색인 등록까지 <strong>워드프레스의 214개 기능</strong>을 완벽히 완전 무인 자동화합니다.
+                </p>
+
+                <!-- Interactive CTA Group -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+                    <a href="#niche-finder" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/20 transition-all text-center">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> 맞춤 주제 찾아 시작하기
+                    </a>
+                    <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold text-gray-300 bg-brand-card hover:bg-gray-800 hover:text-white border border-gray-700 hover:border-indigo-500 transform hover:-translate-y-1 transition-all text-center">
+                        <i class="fa-solid fa-calculator mr-2 text-emerald-400"></i> 나의 예상 수익 계산
+                    </a>
+                </div>
+
+                <!-- Live Social Proof -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-gray-400">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-users text-indigo-400"></i>
+                        <span>현재 <strong class="text-gray-200">12,480명</strong> 이상이 자동 파이프라인 가동 중</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="flex text-yellow-500">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span>평균 평점 4.9/5.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual Interactive Dashboard Peek -->
+            <div class="lg:col-span-5 relative">
+                <div class="absolute -inset-1 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-500 opacity-20 blur-xl"></div>
+                <div class="relative bg-brand-card rounded-2xl border border-gray-800 overflow-hidden shadow-2xl">
+                    <!-- Title Bar -->
+                    <div class="bg-[#0f1624] px-4 py-3 border-b border-gray-800 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        </div>
+                        <span class="text-xs text-gray-500 font-mono">Easy_MCP_AI_Agent_V4.2</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px] uppercase animate-pulse">Running</span>
+                    </div>
+                    <!-- Dashboard Metrics View -->
+                    <div class="p-6 space-y-5">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-brand-dark p-3.5 rounded-xl border border-gray-800">
+                                <span class="text-gray-500 text-[10px] uppercase font-bold tracking-wider">오늘 발행된 포스팅</span>
+                                <div class="flex items-baseline gap-1.5 mt-1">
+                                    <span class="text-xl font-bold text-gray-100" id="hero-posts-count">12</span>
+                                    <span class="text-[10px] text-emerald-400 font-medium"><i class="fa-solid fa-arrow-up"></i> 100% 자동</span>
+                                </div>
+                            </div>
+                            <div class="bg-brand-dark p-3.5 rounded-xl border border-gray-800">
+                                <span class="text-gray-500 text-[10px] uppercase font-bold tracking-wider">예상 애드센스 일일 수익</span>
+                                <div class="flex items-baseline gap-1.5 mt-1">
+                                    <span class="text-xl font-bold text-emerald-400" id="hero-revenue-count">$42.80</span>
+                                    <span class="text-[10px] text-gray-400 font-medium">USD</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini simulated process block -->
+                        <div class="bg-brand-dark p-4 rounded-xl border border-gray-800 font-mono text-xs text-gray-400 space-y-2">
+                            <div class="flex justify-between items-center text-[11px] text-gray-500 pb-1.5 border-b border-gray-800">
+                                <span>실시간 AI 모니터링 로그</span>
+                                <span class="text-indigo-400">V4.2 Active</span>
+                            </div>
+                            <div class="space-y-1.5 h-28 overflow-y-auto pr-1" id="log-container">
+                                <!-- Log lines will be inserted here dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Simulation -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs text-gray-400">
+                                <span>구글 검색 자동 색인 등록률 (API 연동)</span>
+                                <span class="font-bold text-emerald-400" id="indexing-rate-text">98.4%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-2.5 rounded-full overflow-hidden">
+                                <div id="indexing-progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full w-[98.4%] rounded-full transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Problems & Solution Section -->
+<section id="features" class="py-20 bg-brand-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">블로그 수익 자동화의 혁신</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white mb-4">기존 수동형 블로깅의 참담한 현실</p>
+            <p class="text-gray-400">하루에 몇 시간씩 키워드 발굴하고 글 쓰는 노동을 반복하고 계신가요? 블로그가 디지털 영토라면, Easy MCP AI는 그 영토를 24시간 내내 대신 개발하는 전자동 정착군입니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <!-- Problem 1 -->
+            <div class="bg-brand-card/50 p-8 rounded-2xl border border-gray-800 flex flex-col justify-between hover:border-red-500/30 transition-all duration-300">
+                <div>
+                    <div class="w-12 h-12 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-200 mb-3">소재 고갈 & 지속 불가능</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        하루 평균 2시간 이상 투자하지만, 며칠 만에 고갈되는 글감과 극심한 번아웃으로 95%가 3개월 내 중도 포기합니다.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-800/60 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved"></i> Easy MCP AI: 1,000만 키워드 무한 리서치 지원
+                </div>
+            </div>
+
+            <!-- Problem 2 -->
+            <div class="bg-brand-card/50 p-8 rounded-2xl border border-gray-800 flex flex-col justify-between hover:border-red-500/30 transition-all duration-300">
+                <div>
+                    <div class="w-12 h-12 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-200 mb-3">구글 SEO 최적화 한계</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        제목, 메타 디스크립션, Alt 태그, 서브헤딩 매칭, 내부 링크 등 수십 개의 가이드라인을 직접 맞추는 복잡함에 가로막힙니다.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-800/60 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved"></i> Easy MCP AI: 구글 가이드라인 100% 매치 자동 작성
+                </div>
+            </div>
+
+            <!-- Problem 3 -->
+            <div class="bg-brand-card/50 p-8 rounded-2xl border border-gray-800 flex flex-col justify-between hover:border-red-500/30 transition-all duration-300">
+                <div>
+                    <div class="w-12 h-12 bg-red-500/10 text-red-400 rounded-xl flex items-center justify-center mb-6 text-xl">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-200 mb-3">지연되는 구글 색인(Indexing)</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        아무리 고품질의 기사를 써도, 서치콘솔에 일일이 올리지 않으면 구글 봇이 사이트를 무시하여 한 달 넘도록 검색에 노출되지 않습니다.
+                    </p>
+                </div>
+                <div class="mt-6 pt-6 border-t border-gray-800/60 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved"></i> Easy MCP AI: 구글 API 연동 당일 색인(Instant Index)
+                </div>
+            </div>
+        </div>
+
+        <!-- 214 Features Banner Grid -->
+        <div class="gradient-border p-8 md:p-12 rounded-3xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold text-indigo-400 uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">All-in-One Plugin</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-4 mb-4">워드프레스 214개 관리 코어 탑재</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        블로그 설치 후 필요한 수십 개의 무거운 플러그인(백업, SEO, 이미지 리사이즈, 소셜 링크 공유, 사이트맵 최적화 등)을 단 하나의 Easy MCP AI 코어로 통합했습니다. 사이트 속도가 300% 이상 비약적으로 상승합니다.
+                    </p>
+                    <ul class="space-y-3 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> AI 다국어 번역 로컬라이징 및 하이브리드 자동 발행</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 내부 링크 및 태그 시스템 자동 기여 설계</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> 방문자 세션 추적 및 쿠팡 파트너스/아마존 제휴 배너 자동 매칭</li>
+                    </ul>
+                </div>
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-indigo-400 text-2xl mb-2"><i class="fa-solid fa-magnifying-glass-dollar"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">키워드 초고속 추출</h4>
+                        <p class="text-xs text-gray-500 mt-1">황금 키워드 경쟁강도 분석</p>
+                    </div>
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-emerald-400 text-2xl mb-2"><i class="fa-solid fa-language"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">완벽 다국어 로컬라이징</h4>
+                        <p class="text-xs text-gray-500 mt-1">글로벌 타겟팅 자동 번역</p>
+                    </div>
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-amber-400 text-2xl mb-2"><i class="fa-solid fa-image"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">AI 맞춤형 이미지 삽입</h4>
+                        <p class="text-xs text-gray-500 mt-1">저작권 걱정 없는 비주얼 생성</p>
+                    </div>
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-sky-400 text-2xl mb-2"><i class="fa-solid fa-rss"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">수익 링크 자동 인젝터</h4>
+                        <p class="text-xs text-gray-500 mt-1">제휴사 제안 제품 매칭</p>
+                    </div>
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-rose-400 text-2xl mb-2"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">초고속 로딩 튜닝</h4>
+                        <p class="text-xs text-gray-500 mt-1">이미지 경량화 & 렌더링 최적화</p>
+                    </div>
+                    <div class="bg-brand-dark/50 p-4 rounded-xl border border-gray-800 text-center hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300">
+                        <div class="text-teal-400 text-2xl mb-2"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <h4 class="text-sm font-bold text-gray-200">당일 색인 허브 연동</h4>
+                        <p class="text-xs text-gray-500 mt-1">구글/빙 서치 포털 샌드박스 우회</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROI Calculator Section -->
+<section id="calculator" class="py-20 bg-brand-card/30 relative border-t border-b border-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">수익성 검증 시뮬레이터</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white mb-4">자동화로 창출될 당신의 월수익은?</p>
+            <p class="text-gray-400">구축 수량과 발행 글 수, 그리고 트래픽 시나리오에 따른 기대 애드센스 및 파트너스 월수익을 정교하게 분석해보세요.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            <!-- Left: Dynamic Controls -->
+            <div class="lg:col-span-5 bg-brand-card p-6 sm:p-8 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <!-- Control 1: Number of Blogs -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-300">가동할 워드프레스 블로그 수</label>
+                            <span class="text-indigo-400 font-bold text-lg" id="blog-count-val">3개</span>
+                        </div>
+                        <input type="range" id="blog-count" min="1" max="10" value="3" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>1개</span>
+                            <span>5개</span>
+                            <span>10개</span>
+                        </div>
+                    </div>
+
+                    <!-- Control 2: Posts Per Day -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-300">블로그 1개당 일일 자동 발행수</label>
+                            <span class="text-indigo-400 font-bold text-lg" id="post-count-val">5개</span>
+                        </div>
+                        <input type="range" id="post-count" min="1" max="20" value="5" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>1개</span>
+                            <span>10개</span>
+                            <span>20개</span>
+                        </div>
+                    </div>
+
+                    <!-- Control 3: Monthly Traffic per post -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-300">글 1개당 평균 월간 유입수 (보수적)</label>
+                            <span class="text-indigo-400 font-bold text-lg" id="traffic-count-val">150회</span>
+                        </div>
+                        <input type="range" id="traffic-count" min="50" max="1000" step="50" value="150" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>50회</span>
+                            <span>500회</span>
+                            <span>1,000회</span>
+                        </div>
+                    </div>
+
+                    <!-- Control 4: Average RPM ($ per 1k views) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-semibold text-gray-300">평균 페이지 RPM (1,000뷰당 단가)</label>
+                            <span class="text-indigo-400 font-bold text-lg" id="rpm-val">$6</span>
+                        </div>
+                        <input type="range" id="rpm-count" min="2" max="20" value="6" class="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>$2 (최소)</span>
+                            <span>$10</span>
+                            <span>$20 (고단가 금융/IT)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-800 bg-brand-dark/50 p-4 rounded-xl">
+                    <div class="flex justify-between text-sm text-gray-400 mb-1">
+                        <span>연간 절감 노동시간:</span>
+                        <span class="text-white font-bold" id="saved-hours-val">1,825시간</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>포스팅 수수료 절감액:</span>
+                        <span class="text-white font-bold" id="saved-cost-val">₩21,900,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Live Chart & Value Result Dashboard -->
+            <div class="lg:col-span-7 bg-brand-card p-6 sm:p-8 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-gray-200 mb-6 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        예측 시뮬레이션 결과 (누적 월수익 추이)
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-brand-dark p-4 rounded-xl border border-gray-800/80">
+                            <span class="text-xs text-gray-500">3개월 가동 시 예상 월수익</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1" id="m3-income-val">₩1,215,000</div>
+                        </div>
+                        <div class="bg-brand-dark p-4 rounded-xl border border-gray-800/80">
+                            <span class="text-xs text-gray-500">6개월 가동 시 예상 월수익 (안정기)</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1" id="m6-income-val">₩2,430,000</div>
+                        </div>
+                    </div>
+
+                    <!-- Line Chart Canvas -->
+                    <div class="relative h-64 w-full bg-brand-dark rounded-xl p-3 border border-gray-800">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="text-xs text-gray-500 mt-6 leading-relaxed">
+                    ※ 위 시뮬레이션은 월간 정기 색인율, 보수적인 구글 트래픽 상승도를 적용한 추정치입니다. 작성된 글 수가 많아질수록 롱테일 키워드 파급력이 폭발하여 예측치보다 수익이 크게 증가할 수 있습니다.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Niche Finder Wizard -->
+<section id="niche-finder" class="py-20 bg-brand-dark relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Smart Matching System</span>
+            <h2 class="text-3xl font-extrabold text-white mt-4 mb-3">나만의 고수익 특화 카테고리 진단</h2>
+            <p class="text-gray-400">어떤 키워드로 시작해야 할지 모르겠나요? 3단계 빠른 질문을 완료하고 Easy MCP AI가 추천하는 최적의 고수익 틈새 니치(Niche)와 로드맵을 확인하세요.</p>
+        </div>
+
+        <div class="bg-brand-card rounded-3xl border border-indigo-500/30 overflow-hidden shadow-2xl relative">
+            <!-- Progress Line Indicator -->
+            <div class="w-full bg-gray-800 h-1">
+                <div id="wizard-progress" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full w-1/3 transition-all duration-300"></div>
+            </div>
+
+            <!-- Wizard Inner Area -->
+            <div class="p-8 sm:p-12">
+                <!-- Step 1: User Interest / Target -->
+                <div id="wizard-step-1" class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-indigo-400 uppercase">Step 01 / 03</span>
+                        <span class="text-xs text-gray-500">기본 방향 설정</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">블로그 자동화 시스템을 통해 얻고 싶은 최우선 가치는 무엇입니까?</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <button onclick="selectStep1('revenue')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg group-hover:bg-indigo-500 group-hover:text-white transition-colors"><i class="fa-solid fa-sack-dollar"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">극강의 하이리턴 수익성</h4>
+                                    <p class="text-xs text-gray-500 mt-1">CPC가 높은 금융, 자산, IT 기술군</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button onclick="selectStep1('volume')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg group-hover:bg-emerald-500 group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">초고속 유입 트래픽</h4>
+                                    <p class="text-xs text-gray-500 mt-1">대중적 이슈, 트렌디 정보, 취미 테마</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button onclick="selectStep1('affiliate')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg group-hover:bg-amber-500 group-hover:text-white transition-colors"><i class="fa-solid fa-cart-shopping"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">쿠팡/아마존 제휴 마케팅</h4>
+                                    <p class="text-xs text-gray-500 mt-1">제품 리뷰, 핫딜, 추천 순위 및 언박싱</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button onclick="selectStep1('niche')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg group-hover:bg-purple-500 group-hover:text-white transition-colors"><i class="fa-solid fa-globe"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">글로벌 영문 타겟팅</h4>
+                                    <p class="text-xs text-gray-500 mt-1">영어, 유럽권 대상 초고단가 구글 수입</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Time Commitment / Budget -->
+                <div id="wizard-step-2" class="hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-indigo-400 uppercase">Step 02 / 03</span>
+                        <span class="text-xs text-gray-500">운영 역량 및 리소스</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">워드프레스 구축에 투자할 수 있는 시간과 기본 리소스는 어느 정도인가요?</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <button onclick="selectStep2('low')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg group-hover:bg-indigo-500 group-hover:text-white transition-colors"><i class="fa-solid fa-user-clock"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">초간단 무인 가동 (하루 10분)</h4>
+                                    <p class="text-xs text-gray-500 mt-1">모든 기능 자동 위임, 기본형 세팅 선호</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button onclick="selectStep2('high')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg group-hover:bg-emerald-500 group-hover:text-white transition-colors"><i class="fa-solid fa-gears"></i></span>
+                                <div>
+                                    <h4 class="font-bold text-gray-200">멀티 서버 스케일업 (하루 30분)</h4>
+                                    <p class="text-xs text-gray-500 mt-1">여러 블로그에 각기 다른 타겟팅 설계 원함</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                    <button onclick="prevStep(1)" class="mt-4 text-xs text-gray-400 hover:text-white flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> 이전 단계로
+                    </button>
+                </div>
+
+                <!-- Step 3: Domain / Experience level -->
+                <div id="wizard-step-3" class="hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-indigo-400 uppercase">Step 03 / 03</span>
+                        <span class="text-xs text-gray-500">지식 도메인 매칭</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">가장 흥미를 느끼거나 관심 있는 관심 영역을 골라주세요.</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <button onclick="selectStep3('tech')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <span class="font-bold text-gray-200 block text-sm">테크, 소프트웨어, AI 및 디지털 툴</span>
+                            <span class="text-xs text-indigo-400 mt-1 inline-block">강력 추천: 고단가 사스(SaaS) 리뷰 & 개발 정보</span>
+                        </button>
+                        <button onclick="selectStep3('finance')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <span class="font-bold text-gray-200 block text-sm">재테크, 부업, 부동산 및 재무설계</span>
+                            <span class="text-xs text-emerald-400 mt-1 inline-block">강력 추천: 애드센스 초고단가 금융 가이드</span>
+                        </button>
+                        <button onclick="selectStep3('lifestyle')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <span class="font-bold text-gray-200 block text-sm">리빙, 트렌드 쇼핑, 웰빙, 패션</span>
+                            <span class="text-xs text-amber-400 mt-1 inline-block">강력 추천: 제휴 커미션 쇼핑 인덱싱형 블로그</span>
+                        </button>
+                        <button onclick="selectStep3('travel')" class="wizard-option-btn group text-left p-5 rounded-2xl bg-brand-dark border border-gray-800 hover:border-indigo-500 transition-all">
+                            <span class="font-bold text-gray-200 block text-sm">국제 정세, 여행 정보, 글로벌 뉴스</span>
+                            <span class="text-xs text-purple-400 mt-1 inline-block">강력 추천: 하이브리드 자동 번역 영문 사이트</span>
+                        </button>
+                    </div>
+                    <button onclick="prevStep(2)" class="mt-4 text-xs text-gray-400 hover:text-white flex items-center gap-1">
+                        <i class="fa-solid fa-chevron-left"></i> 이전 단계로
+                    </button>
+                </div>
+
+                <!-- Step 4: Diagnostic Result Output -->
+                <div id="wizard-result" class="hidden space-y-6">
+                    <div class="text-center py-6">
+                        <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-3xl mb-4 animate-bounce">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest">초고속 매칭 진단 완료</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-2">분석에 기반한 나만의 최고수익 주제</h3>
+                        
+                        <div class="bg-brand-dark border border-gray-800 p-6 rounded-2xl max-w-xl mx-auto my-6 text-left">
+                            <div class="flex items-center gap-2 text-indigo-400 font-bold text-sm mb-1.5">
+                                <i class="fa-solid fa-rocket"></i> <span id="niche-title">추천 최적 키워드 테마</span>
+                            </div>
+                            <p class="text-gray-200 font-semibold text-lg" id="niche-desc">수익성 & 트래픽 포화도를 종합한 결과, 최적 매칭 영역은 금융 재테크 테마입니다.</p>
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-800 space-y-2.5 text-xs text-gray-400">
+                                <div class="flex justify-between">
+                                    <span>예상 구글 평균 CPC (클릭당단가):</span>
+                                    <span class="text-emerald-400 font-bold" id="niche-cpc">$1.20 - $4.50</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>초기 세팅 후 무인 수동 지출시간:</span>
+                                    <span class="text-white font-bold">주간 30분 미만</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>추천 제휴 연계:</span>
+                                    <span class="text-amber-400 font-bold" id="niche-aff">전용 애드센스 + 프리미엄 호스팅 제휴 광고</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-center gap-3">
+                            <a href="#cta-section" class="px-6 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 transition-all text-sm">
+                                추천 테마로 자동화 즉시 시작하기
+                            </a>
+                            <button onclick="resetWizard()" class="px-6 py-3.5 rounded-xl font-bold text-gray-400 bg-brand-dark border border-gray-800 hover:text-white transition-all text-sm">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> 테스트 다시 하기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Strategic Affiliate Section -->
+<section id="affiliates" class="py-20 bg-brand-card/30 relative border-t border-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-3">자동화 구축 필수 무기 & 특전 제휴</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white mb-4">제휴 혜택으로 저렴하게 구성하는 초고속 인프라</p>
+            <p class="text-gray-400">Easy MCP AI는 전 세계 검증된 호스팅과 글로벌 1위 워드프레스 테마사들과 공식 파트너십을 맺었습니다. 아래 추천 링크를 통해 구축 시 추가 혜택 및 가격 할인이 즉각 제공됩니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Affiliate 1: Cloudways Hosting -->
+            <div class="bg-brand-card p-8 rounded-2xl border border-gray-800 hover:border-indigo-500/50 transition-all flex flex-col justify-between group duration-300">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-4 bg-indigo-500/10 text-indigo-400 rounded-2xl text-2xl group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 font-bold text-xs rounded-full border border-indigo-500/30">강력 추천 호스팅 1위</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gray-200 mb-2">Cloudways Cloud VPS Hosting</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        서버 마이그레이션 및 3초 로딩 기술의 핵심인 전용 클라우드 VPS. 일 트래픽 수십만을 거뜬히 감당하는 글로벌 No.1 안정성. 본 링크를 통하면 첫 2개월간 20%의 서버 비용 환급을 받으실 수 있습니다.
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-400 mb-6">
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 원클릭 워드프레스 인스턴트 생성</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 무제한 SSL 자동 인증서 무료 지원</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 전 세계 60개 리전 고성능 분산 CDN 제공</li>
+                    </ul>
+                </div>
+                <a href="https://www.cloudways.com" target="_blank" rel="noopener noreferrer" class="w-full text-center py-4 bg-brand-dark hover:bg-indigo-600 text-gray-200 hover:text-white font-bold rounded-xl border border-gray-700 hover:border-indigo-600 transition-all text-sm block">
+                    제휴 특전 적용해 가입하기 <i class="fa-solid fa-up-right-from-square ml-1 text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Affiliate 2: GeneratePress Premium Theme -->
+            <div class="bg-brand-card p-8 rounded-2xl border border-gray-800 hover:border-emerald-500/50 transition-all flex flex-col justify-between group duration-300">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="p-4 bg-emerald-500/10 text-emerald-400 rounded-2xl text-2xl group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 font-bold text-xs rounded-full border border-emerald-500/30">가장 빠른 초경량 테마</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gray-200 mb-2">GeneratePress Premium</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        구글 알고리즘이 선호하는 초경량, 친SEO 프리미엄 워드프레스 테마. 군더더기 없는 완벽한 코딩 구조와 빠른 렌더링 속도로 구글 모바일 상위노출 지수를 극대화합니다. 제휴 적용 시 10% 추가 할인을 제공합니다.
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-400 mb-6">
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 10KB 미만의 최소화된 CSS/JS 로드</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 반응형 레이아웃 및 완벽 모바일 최적화</li>
+                        <li class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> 무제한 사이트 라이센스 적용 패키지</li>
+                    </ul>
+                </div>
+                <a href="https://generatepress.com" target="_blank" rel="noopener noreferrer" class="w-full text-center py-4 bg-brand-dark hover:bg-emerald-600 text-gray-200 hover:text-white font-bold rounded-xl border border-gray-700 hover:border-emerald-600 transition-all text-sm block">
+                    제휴 특전 적용해 가입하기 <i class="fa-solid fa-up-right-from-square ml-1 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Master Class Curriculum Section -->
+<section id="curriculum" class="py-20 bg-brand-dark relative border-b border-gray-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">수익형 블로그 부트캠프</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Easy MCP AI 마스터 클래스 로드맵</p>
+            <p class="text-gray-400">시스템 구축부터 수익 극대화 단계까지, 5가지 스테이지의 초정밀 가이드를 이수하고 패시브 인컴을 구축하세요.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Stage 1 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden transition-all duration-300">
+                <button onclick="toggleAccordion('curr-1')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center">01</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-200">초고속 워드프레스 인프라 셋업</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">서버 호스팅, 도메인 연결 및 기본 플러그인 통합</p>
+                        </div>
+                    </div>
+                    <span id="icon-curr-1" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-curr-1" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400 space-y-3">
+                    <p>호스팅 사의 VPS 서버를 대여하고 나만의 개인 도메인을 연결하는 기초 단계입니다. 일반 웹호스팅이 아닌 고성능 가상 사설 서버(VPS)를 이용해 쾌적한 속도를 보장합니다.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>Cloudways를 이용한 원클릭 서버 생성 및 스케일 아웃 세팅</li>
+                        <li>도메인 DNS 레코드 설정 및 Cloudflare CDN 무료 연동</li>
+                        <li>SSL 보안 인증서 적용 및 데이터베이스(DB) 안전 백업망 구축</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden transition-all duration-300">
+                <button onclick="toggleAccordion('curr-2')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center">02</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-200">구글 가이드 최적화 SEO 빌딩</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">테마 최적화 및 검색엔진 최적화 표준 규격 튜닝</p>
+                        </div>
+                    </div>
+                    <span id="icon-curr-2" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-curr-2" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400 space-y-3">
+                    <p>구글 봇이 가장 좋아하는 속도와 태그 형식을 맞추어 상위 노출 기회를 기하급수적으로 끌어올리는 과정입니다.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>GeneratePress 테마를 이용한 속도 최적화 레이아웃 설정</li>
+                        <li>구글 서치 콘솔(Search Console) 및 빙 웹마스터 도구 소유권 인증</li>
+                        <li>Sitemap.xml, Robots.txt 표준 파일 생성 및 무인 색인 자동 제출</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden transition-all duration-300">
+                <button onclick="toggleAccordion('curr-3')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center">03</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-200">Easy MCP AI 자동 포스팅 시스템 가동</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">AI 플러그인 연결, 키워드 마스터 연동 및 자동 발행 주기 예약</p>
+                        </div>
+                    </div>
+                    <span id="icon-curr-3" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-curr-3" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400 space-y-3">
+                    <p>핵심 소프트웨어인 Easy MCP AI 플러그인을 활성화하여 100% 무인 포스팅 공장을 완성하는 파트입니다.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>AI API Key 연동 및 틈새 키워드 무한 발굴 필터링 세팅</li>
+                        <li>국내외 인기 트렌드 키워드를 파싱하여 가독성 높은 H2-H3 헤더 마크다운 완성</li>
+                        <li>본문 관련 AI 저작권 프리 이미지 생성/매칭 및 스케줄러 자동 발행 가동</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden transition-all duration-300">
+                <button onclick="toggleAccordion('curr-4')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center">04</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-200">실시간 구글 검색 자동 색인(Indexing) 시스템</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">구글 클라우드 플랫폼 API 연동을 통한 실시간 검색 반영</p>
+                        </div>
+                    </div>
+                    <span id="icon-curr-4" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-curr-4" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400 space-y-3">
+                    <p>작성된 기사들이 샌드박스 기간 없이 발행 직후 즉각 구글 검색 결과에 반영되도록 하는 초강력 기법입니다.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>Google Cloud Platform(GCP) 프로젝트 생성 및 서비스 계정 키 발급</li>
+                        <li>Google Indexing API 권한 설정 및 워드프레스 플러그인 상호 연동</li>
+                        <li>글 발행과 동시에 색인 요청 핑 발송 기능 구축 및 일일 제한 한도 극대화</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Stage 5 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden transition-all duration-300">
+                <button onclick="toggleAccordion('curr-5')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <div class="flex items-center gap-4">
+                        <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center">05</span>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-200">애드센스 승인 우회 및 멀티 파이프라인 수익화</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">승인 통과 비법, 제휴 링크 매칭 및 수익성 300% 극대화 기법</p>
+                        </div>
+                    </div>
+                    <span id="icon-curr-5" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-curr-5" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400 space-y-3">
+                    <p>방문한 트래픽을 한 푼도 놓치지 않고 완벽한 고효율 캐시(Cash)로 전환시키는 최종 수익화 기술 교육입니다.</p>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>AI를 활용한 애드센스 프리패스용 고품질 지식 정보 포스팅 발송 기법</li>
+                        <li>아마존/쿠팡 파트너스 추천 상품 제휴 배너 본문 내 맥락 자동 삽입 연동</li>
+                        <li>타겟팅 광고 클릭 유도를 위한 광고 레이아웃 및 앵커 배너 배치 자동화</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq" class="py-20 bg-brand-card/30 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">궁금증 해결</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-white mb-4">자주 묻는 질문 (FAQ)</p>
+            <p class="text-gray-400">Easy MCP AI 워드프레스 자동화 시스템에 관해 가장 자주 하시는 질문들입니다.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden">
+                <button onclick="toggleAccordion('faq-1')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <h3 class="text-base font-bold text-gray-200">AI가 작성한 글은 구글 검색엔진에 스팸이나 페널티를 받지 않나요?</h3>
+                    <span id="icon-faq-1" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-faq-1" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400">
+                    구글의 공식 가이드라인(Google Search Quality Guidelines)에 따르면 AI 생성 여부 자체는 페널티 대상이 아닙니다. 핵심은 <strong>"독자에게 가치가 있고 유용한 정보인가"</strong>입니다. Easy MCP AI는 단순한 텍스트 나열을 넘어 마크다운(H2, H3), 세부 정보 테이블, 리스트, 맞춤형 이미지, 연관 아웃링크 등을 정교하게 설계하여 구글 평가 알고리즘을 완벽히 통과하도록 설계되어 있습니다.
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden">
+                <button onclick="toggleAccordion('faq-2')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <h3 class="text-base font-bold text-gray-200">초보자인데 코딩이나 워드프레스 개발 지식이 없어도 구축 가능한가요?</h3>
+                    <span id="icon-faq-2" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-faq-2" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400">
+                    네, 100% 가능합니다. 서버 설정부터 플러그인 연결, 마스터 클래스 로드맵 단계별로 스크린샷과 함께 친절한 튜토리얼이 포함되어 있습니다. 복잡한 명령어를 칠 필요 없이 가이드라인대로 마우스 몇 번 클릭하고, API Key 값 복사-붙여넣기만 거치면 전자동 수익 파이프라인이 완성됩니다.
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden">
+                <button onclick="toggleAccordion('faq-3')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <h3 class="text-base font-bold text-gray-200">자동 포스팅을 하면 AI API 사용료(비용)가 많이 들지 않나요?</h3>
+                    <span id="icon-faq-3" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-faq-3" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400">
+                    Easy MCP AI는 API 효율성을 극도로 튜닝하여 비용을 파격적으로 절감합니다. 1,500자 이상의 고품질 한글/영어 정밀 포스팅 1개를 작성하고 고품질 이미지 1개를 매칭하는 데 드는 평균 API 비용은 약 15원~35원 수준입니다. 하루 10개씩 매일 발행해도 한 달 비용은 커피 한 잔 값 수준인 5,000원~9,000원에 불과하여, 창출되는 애드센스 수익 대비 극도로 효율적입니다.
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-brand-card border border-gray-800 rounded-2xl overflow-hidden">
+                <button onclick="toggleAccordion('faq-4')" class="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                    <h3 class="text-base font-bold text-gray-200">구글 애드센스 승인은 어떻게 받나요?</h3>
+                    <span id="icon-faq-4" class="text-gray-500 transition-transform duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div id="content-faq-4" class="hidden px-6 pb-6 pt-2 border-t border-gray-800/50 text-sm text-gray-400">
+                    애드센스 통과를 위해서는 초기 20개 내외의 글이 전문적이고 구조화되어 있어야 합니다. Easy MCP AI는 '애드센스 하이패스 모드'를 내장하고 있어, 금융/건강 등 가독성 높고 구글이 선호하는 정보성 주제의 글 2,000자 이상을 마크다운 포맷으로 자동 생성합니다. 이를 통해 심사 신청 시 매우 원활하게 승인을 받으실 수 있습니다.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA Section -->
+<section id="cta-section" class="py-24 bg-gradient-to-b from-brand-dark to-[#070a12] relative overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[150px]"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <h2 class="text-3xl sm:text-5xl font-black text-white mb-6 tracking-tight leading-tight">
+            하루 10분의 세팅으로<br>
+            <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">24시간 일하는 자동화 건물주</span>가 되세요
+        </h2>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+            더 이상 번아웃 속에서 글을 쓰지 마세요. 검증된 Easy MCP AI 플러그인을 활용하여 클릭 몇 번으로 무인 광고 수익 파이프라인의 주인공이 되실 수 있습니다.
+        </p>
+
+        <!-- Dynamic Form for Free Demo -->
+        <div class="bg-brand-card p-6 sm:p-10 rounded-3xl border border-gray-800 max-w-xl mx-auto mb-8 text-left shadow-2xl">
+            <h3 class="text-lg font-bold text-gray-100 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-gift text-emerald-400"></i> Easy MCP AI 자동화 무료 체험 신청
+            </h3>
+            <p class="text-xs text-gray-500 mb-6">신청 즉시 이메일로 214개 워드프레스 최적화 가이드북 및 무료 3일 플러그인 체험 라이센스키를 발송해 드립니다.</p>
+            
+            <form id="demo-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1.5">신청자 성함</label>
+                    <input type="text" required placeholder="홍길동" class="w-full bg-brand-dark border border-gray-800 focus:border-indigo-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-gray-200">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 mb-1.5">이메일 주소 (가이드북 & 라이센스 수령용)</label>
+                    <input type="email" required placeholder="example@domain.com" class="w-full bg-brand-dark border border-gray-800 focus:border-indigo-500 focus:outline-none rounded-xl px-4 py-3 text-sm text-gray-200">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 transform hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2">
+                        <span>지금 무료 라이센스 및 가이드북 받기</span> <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div id="form-success-msg" class="hidden mt-4 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-center">
+                <p class="text-emerald-400 text-sm font-semibold flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-circle-check"></i> 신청이 완료되었습니다! 입력하신 이메일을 확인해 주세요.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-xs text-gray-500">
+            * 수집된 메일 정보는 고품질의 워드프레스 자동화 가이드 전달 및 업데이트 알림에만 활용됩니다.
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#05080e] border-t border-gray-900/60 py-12 text-xs text-gray-500 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+            <div class="flex items-center gap-2">
+                <div class="p-1.5 bg-gradient-to-tr from-indigo-600 to-emerald-500 rounded-lg">
+                    <i class="fa-solid fa-robot text-white text-sm"></i>
+                </div>
+                <span class="text-lg font-black text-gray-200 tracking-tight">Easy MCP AI</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-gray-400 font-medium">
+                <a href="#features" class="hover:text-emerald-400 transition-colors">주요 기능</a>
+                <a href="#calculator" class="hover:text-emerald-400 transition-colors">수익 계산기</a>
+                <a href="#niche-finder" class="hover:text-emerald-400 transition-colors">주제 추천 마법사</a>
+                <a href="#affiliates" class="hover:text-emerald-400 transition-colors">추천 인프라</a>
+                <a href="#curriculum" class="hover:text-emerald-400 transition-colors">마스터 클래스</a>
+            </div>
+        </div>
+        <hr class="border-gray-900 mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <p>© 2026 Easy MCP AI 자동화 연연구소. All Rights Reserved.</p>
+                <p class="mt-1 text-[10px] text-gray-600">본 사이트는 제휴 마케팅 링크가 포함되어 있으며, 가입에 따른 일정의 커미션을 지급받을 수 있으나 구매자에게 추가 비용이 청구되지 않습니다.</p>
+            </div>
+            <div class="flex gap-4 text-sm text-gray-400">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-discord"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Interactive Scripts -->
+<script>
+    // --- Mobile Menu Toggle ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close menu when clicking link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+
+    // --- Hero Active Logging Simulation ---
+    const logContainer = document.getElementById('log-container');
+    const logs = [
+        { type: 'success', text: '황금 키워드 경쟁도 분석 완료: "소액 패시브 인컴 노하우"' },
+        { type: 'success', text: '글로벌 롱테일 키워드 14개 추출 성공' },
+        { type: 'info', text: 'AI 모델(V4.2) 고해상도 장문 기사 초안 작성 개시...' },
+        { type: 'success', text: '가독성 높은 H2/H3 마크다운 본문 2,450자 완성' },
+        { type: 'info', text: '관련 무료 라이센스 비주얼 미디어 검색 및 생성 중...' },
+        { type: 'success', text: '고화질 AI 렌더링 이미지 매칭 및 WebP 경량 압축 처리 완료' },
+        { type: 'success', text: 'SEO Alt 태그 및 메타 디스크립션 작성 완료' },
+        { type: 'info', text: '구글 인스턴트 인덱싱 허브 API (Google API) 핑 발송...' },
+        { type: 'success', text: '구글 웹 로봇 인덱스 색인 수집 승인 (당일 노출 반영)' },
+        { type: 'success', text: '아마존/쿠팡 파트너스 수익 추천 배너 자동 삽입 완료' },
+        { type: 'info', text: '다음 예약 포스팅 스케줄러 세팅 완료 (3시간 후 발행)' }
+    ];
+
+    let logIndex = 0;
+    function addLogLine() {
+        const log = logs[logIndex % logs.length];
+        const line = document.createElement('div');
+        line.className = 'text-[11px] font-mono leading-relaxed transition-all duration-300 opacity-0 transform translate-y-1';
+        
+        if (log.type === 'success') {
+            line.innerHTML = `<span class="text-emerald-500">✔</span> ${log.text}`;
+            line.classList.add('text-gray-300');
+        } else {
+            line.innerHTML = `<span class="animate-spin inline-block text-indigo-400 mr-1"><i class="fa-solid fa-circle-notch"></i></span> ${log.text}`;
+            line.classList.add('text-indigo-300');
+        }
+
+        logContainer.appendChild(line);
+        
+        // Auto scroll to bottom
+        logContainer.scrollTop = logContainer.scrollHeight;
+
+        // Fade-in animation
+        setTimeout(() => {
+            line.classList.remove('opacity-0', 'translate-y-1');
+        }, 50);
+
+        // Keep maximum logs clean
+        if (logContainer.children.length > 25) {
+            logContainer.removeChild(logContainer.firstChild);
+        }
+
+        logIndex++;
+
+        // Randomize indexing rate slightly for live feel
+        const indexText = document.getElementById('indexing-rate-text');
+        const progressBar = document.getElementById('indexing-progress-bar');
+        const currentRate = (97 + Math.random() * 2.5).toFixed(1);
+        indexText.textContent = currentRate + '%';
+        progressBar.style.width = currentRate + '%';
+
+        // Increment today's post counts slightly
+        if (Math.random() > 0.85) {
+            const postCount = document.getElementById('hero-posts-count');
+            postCount.textContent = parseInt(postCount.textContent) + 1;
+        }
+
+        // Increment revenue slightly
+        if (Math.random() > 0.85) {
+            const revCount = document.getElementById('hero-revenue-count');
+            const currentRev = parseFloat(revCount.textContent.replace('$', ''));
+            revCount.textContent = '$' + (currentRev + 0.15).toFixed(2);
+        }
+    }
+
+    // Initial log load
+    for(let i=0; i<4; i++) {
+        addLogLine();
+    }
+    // Set interval for live typing effect
+    setInterval(addLogLine, 3500);
+
+    // --- Accordion Logic ---
+    function toggleAccordion(id) {
+        const content = document.getElementById(`content-${id}`);
+        const icon = document.getElementById(`icon-${id}`);
+        
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.classList.add('rotate-180');
+        } else {
+            content.classList.add('hidden');
+            icon.classList.remove('rotate-180');
+        }
+    }
+
+    // --- ROI Calculator & Chart Logic ---
+    const blogCountInput = document.getElementById('blog-count');
+    const postCountInput = document.getElementById('post-count');
+    const trafficCountInput = document.getElementById('traffic-count');
+    const rpmCountInput = document.getElementById('rpm-count');
+
+    const blogCountVal = document.getElementById('blog-count-val');
+    const postCountVal = document.getElementById('post-count-val');
+    const trafficCountVal = document.getElementById('traffic-count-val');
+    const rpmVal = document.getElementById('rpm-val');
+
+    const m3IncomeVal = document.getElementById('m3-income-val');
+    const m6IncomeVal = document.getElementById('m6-income-val');
+    const savedHoursVal = document.getElementById('saved-hours-val');
+    const savedCostVal = document.getElementById('saved-cost-val');
+
+    let roiChart;
+
+    function initChart() {
+        const ctx = document.getElementById('roiChart').getContext('2d');
+        roiChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['1개월', '2개월', '3개월', '4개월', '5개월', '6개월'],
+                datasets: [{
+                    label: '누적 월 수익 (₩)',
+                    data: [0, 0, 0, 0, 0, 0],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#6366F1',
+                    pointBorderColor: '#fff',
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: '#1f293750'
+                        },
+                        ticks: {
+                            color: '#9ca3af',
+                            font: { size: 10 }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: '#1f293750'
+                        },
+                        ticks: {
+                            color: '#9ca3af',
+                            font: { size: 10 },
+                            callback: function(value) {
+                                return '₩' + (value / 10000).toLocaleString() + '만';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function calculateROI() {
+        const blogs = parseInt(blogCountInput.value);
+        const posts = parseInt(postCountInput.value);
+        const traffic = parseInt(trafficCountInput.value);
+        const rpm = parseInt(rpmCountInput.value);
+
+        // Update labels
+        blogCountVal.textContent = blogs + '개';
+        postCountVal.textContent = posts + '개';
+        trafficCountVal.textContent = traffic.toLocaleString() + '회';
+        rpmVal.textContent = '$' + rpm;
+
+        // Calculations
+        // Monthly total posts = blogs * posts * 30
+        // Expected views per month cumulative
+        // Formula: Month N Views = Month N-1 Views + New posts * traffic
+        // To make it realistic, traffic builds up linearly over months
+        // Let's calculate views on Month M: 
+        // Month M total posts = blogs * posts * 30 * M
+        // month traffic estimate (conservative: full traffic is reached on average after 3 months per post)
+        const postsPerMonth = blogs * posts * 30;
+        const exchangeRate = 1350; // USD/KRW
+
+        let monthlyIncomes = [];
+        for (let m = 1; m <= 6; m++) {
+            // Cumulative active posts contributing to traffic:
+            // Month 1: 50% traffic of month 1 posts
+            // Month 2: 100% of Month 1 posts + 50% of Month 2 posts...
+            let activePostViews = 0;
+            for(let i = 1; i <= m; i++) {
+                // posts created in month `i` have matured for `m - i + 1` months
+                const age = m - i + 1;
+                let maturityMultiplier = 0.3 + (age - 1) * 0.25; // matures up to 1.0 (100% target views)
+                if (maturityMultiplier > 1.0) maturityMultiplier = 1.0;
+                activePostViews += postsPerMonth * traffic * maturityMultiplier;
+            }
+
+            // Month revenue = (views / 1000) * RPM * exchangeRate
+            const monthIncome = Math.round((activePostViews / 1000) * rpm * exchangeRate);
+            monthlyIncomes.push(monthIncome);
+        }
+
+        // Update UI
+        m3IncomeVal.textContent = '₩' + Math.round(monthlyIncomes[2]).toLocaleString();
+        m6IncomeVal.textContent = '₩' + Math.round(monthlyIncomes[5]).toLocaleString();
+
+        // Saved hours: 2 hours per post manually. Total posts in a year = blogs * posts * 365
+        const annualPosts = blogs * posts * 365;
+        const savedHours = annualPosts * 2;
+        savedHoursVal.textContent = savedHours.toLocaleString() + '시간';
+
+        // Saved cost: ₩5,000 per post agency writing fee
+        const savedCost = annualPosts * 5000;
+        savedCostVal.textContent = '₩' + savedCost.toLocaleString();
+
+        // Update Chart
+        if (roiChart) {
+            roiChart.data.datasets[0].data = monthlyIncomes;
+            roiChart.update();
+        }
+    }
+
+    // Connect slider listeners
+    [blogCountInput, postCountInput, trafficCountInput, rpmCountInput].forEach(slider => {
+        slider.addEventListener('input', calculateROI);
+    });
+
+    // Init ROI on page load
+    initChart();
+    calculateROI();
+
+    // --- Niche Finder Wizard Logic ---
+    let wizardAnswers = {};
+    
+    function selectStep1(value) {
+        wizardAnswers.goal = value;
+        document.getElementById('wizard-step-1').classList.add('hidden');
+        document.getElementById('wizard-step-2').classList.remove('hidden');
+        document.getElementById('wizard-progress').style.width = '66%';
+    }
+
+    function selectStep2(value) {
+        wizardAnswers.resource = value;
+        document.getElementById('wizard-step-2').classList.add('hidden');
+        document.getElementById('wizard-step-3').classList.remove('hidden');
+        document.getElementById('wizard-progress').style.width = '100%';
+    }
+
+    function prevStep(step) {
+        if (step === 1) {
+            document.getElementById('wizard-step-2').classList.add('hidden');
+            document.getElementById('wizard-step-1').classList.remove('hidden');
+            document.getElementById('wizard-progress').style.width = '33%';
+        } else if (step === 2) {
+            document.getElementById('wizard-step-3').classList.add('hidden');
+            document.getElementById('wizard-step-2').classList.remove('hidden');
+            document.getElementById('wizard-progress').style.width = '66%';
+        }
+    }
+
+    function selectStep3(value) {
+        wizardAnswers.interest = value;
+        document.getElementById('wizard-step-3').classList.add('hidden');
+        document.getElementById('wizard-result').classList.remove('hidden');
+        
+        showWizardResult();
+    }
+
+    function showWizardResult() {
+        const titleEl = document.getElementById('niche-title');
+        const descEl = document.getElementById('niche-desc');
+        const cpcEl = document.getElementById('niche-cpc');
+        const affEl = document.getElementById('niche-aff');
+
+        // Logic to construct recommendation
+        if (wizardAnswers.interest === 'tech') {
+            titleEl.textContent = '글로벌 SaaS & 생산성 앱 테마 (테크 블로그)';
+            descEl.textContent = '소프트웨어 도메인은 CPC가 높고, 무료 체험판/할인 쿠폰 제휴 링크를 삽입하기 매우 좋습니다. 해외 영문 포스팅을 발행 시 추가 애드센스 프리미엄 단가가 적용됩니다.';
+            cpcEl.textContent = '$2.50 - $8.00';
+            affEl.textContent = '쿠팡/아마존 전자제품 기기 + 사스(SaaS) 구독형 리커링 제휴수수료';
+        } else if (wizardAnswers.interest === 'finance') {
+            titleEl.textContent = '애드센스 초고단가 금융·재테크 테마';
+            descEl.textContent = '대출, 보험, 주식, 카드 등 금융 키워드는 구글 애드센스 단가가 최고 등급입니다. Easy MCP AI의 전문 용어 템플릿과 연동하여 안전하고 정확성 높은 재무 가이드를 자동 송출해 보세요.';
+            cpcEl.textContent = '$3.50 - $12.00';
+            affEl.textContent = '구글 애드센스 금융 특화 광고 배치 + 크라우드 펀딩 제휴';
+        } else if (wizardAnswers.interest === 'lifestyle') {
+            titleEl.textContent = '트렌드 웰빙 & 제휴 쇼핑 테마';
+            descEl.textContent = '가장 대중적이고 검색 유입량이 폭발하는 리빙 정보/패션/다이어트 영역입니다. 쿠팡파트너스/아마존 어소시에이트 추천 링크를 발행 포스트 중간과 끝에 자동 인젝션하여 즉각적인 커미션 수익을 만듭니다.';
+            cpcEl.textContent = '$0.40 - $1.80';
+            affEl.textContent = '쿠팡 파트너스 + 알리익스프레스 어필리에이트 자동 상품 피드 매칭';
+        } else {
+            titleEl.textContent = '글로벌 여행 정보 및 트렌드 뉴스 테마';
+            descEl.textContent = '전 세계 사용자를 대상으로 14개국 동시 번역 발행 기능을 적용하는 하이브리드 블로그 모델입니다. 호텔 예약 플랫폼 제휴(Agoda, Booking.com)와 에어비앤비 제휴 매칭에 극강의 성과를 보입니다.';
+            cpcEl.textContent = '$0.80 - $3.20';
+            affEl.textContent = '호텔/항공권 예약 플랫폼 어소시에이트 광고 + 구글 글로벌 애드센스';
+        }
+    }
+
+    function resetWizard() {
+        wizardAnswers = {};
+        document.getElementById('wizard-result').classList.add('hidden');
+        document.getElementById('wizard-step-1').classList.remove('hidden');
+        document.getElementById('wizard-progress').style.width = '33%';
+    }
+
+    // --- Form Handling ---
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        
+        // Simulate API post
+        const form = document.getElementById('demo-form');
+        const successMsg = document.getElementById('form-success-msg');
+        
+        // Hide form inputs/button smoothly
+        form.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+    }
+</script>
+</body>
+</html>
